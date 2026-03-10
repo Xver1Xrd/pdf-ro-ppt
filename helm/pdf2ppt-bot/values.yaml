@@ -1,0 +1,72 @@
+replicaCount: 1
+
+image:
+  repository: your-registry/pdf2ppt-bot
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+podAnnotations: {}
+podLabels: {}
+
+serviceAccount:
+  create: false
+  automount: true
+  annotations: {}
+  name: ""
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: false
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+env:
+  RENDER_DPI: "300"
+  MAX_PDF_MB: "50"
+  SOFFICE_PATH: /usr/bin/soffice
+  PYTHONUNBUFFERED: "1"
+
+telegram:
+  # Set either telegram.token or telegram.existingSecret.
+  token: ""
+  existingSecret: ""
+  existingSecretKey: TELEGRAM_BOT_TOKEN
+
+tmpfs:
+  enabled: true
+  sizeLimit: 512Mi
+
+extraEnv: []
+extraVolumes: []
+extraVolumeMounts: []
+
+command: []
+args: []
+
+terminationGracePeriodSeconds: 30
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+strategy:
+  type: Recreate

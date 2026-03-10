@@ -1,0 +1,5 @@
+1. This bot uses Telegram polling (`getUpdates`), so run only one active replica per token.
+2. The chart defaults to `strategy.type=Recreate` to avoid overlap during upgrades.
+3. Check pod logs:
+   kubectl logs -f deploy/{{ include "pdf2ppt-bot.fullname" . }}
+4. If conversion to `.ppt` fails, verify LibreOffice in the image and fonts for your PDFs.

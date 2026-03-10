@@ -1,0 +1,14 @@
+apiVersion: v2
+name: pdf2ppt-bot
+description: Telegram bot that converts PDF to legacy PPT (.ppt) via LibreOffice
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - telegram
+  - bot
+  - pdf
+  - ppt
+  - libreoffice
+maintainers:
+  - name: rumya
